@@ -329,7 +329,7 @@ function DantooineKhoondaScreenPlay:spawnSceneObjects()
 	SceneObject(sObj):setCustomObjectName("Bed and Breakfast")
 
     sObj = spawnSceneObject("rp_dantooine", "object/tangible/sign/all_sign_city_s02.iff", 916.4, 2, -1061.1, 0, math.rad(-115)) --Lanzi and Syll's shop Sign
-	SceneObject(sObj):setCustomObjectName("CHENECHHI'S ARMOURY")
+	SceneObject(sObj):setCustomObjectName("CHENECCHI'S ARMOURY")
 
     	--FURNITURE--
 	sObj = spawnSceneObject("rp_dantooine", "object/tangible/furniture/modern/chest_modern_style_01.iff", 0.0, 2.5, 9.1, 610040002, 0)
