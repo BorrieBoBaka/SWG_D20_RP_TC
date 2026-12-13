@@ -34,3 +34,8 @@ object_tangible_wearables_armor_roleplay_helmets_shared_armor_helmet_tie_fighter
 }
 ObjectTemplates:addClientTemplate(object_tangible_wearables_armor_roleplay_helmets_shared_armor_helmet_tie_fighter, "object/tangible/wearables/armor/roleplay/helmets/shared_armor_helmet_tie_fighter.iff")
 --********************************************************************************************************************************************************************************************************************
+object_tangible_wearables_armor_roleplay_helmets_shared_armor_rebel_helmet = SharedTangibleObjectTemplate:new {
+	clientTemplateFileName = "object/tangible/wearables/armor/roleplay/helmets/shared_armor_rebel_helmet.iff"
+}
+ObjectTemplates:addClientTemplate(object_tangible_wearables_armor_roleplay_helmets_shared_armor_rebel_helmet, "object/tangible/wearables/armor/roleplay/helmets/shared_armor_rebel_helmet.iff")
+--********************************************************************************************************************************************************************************************************************
