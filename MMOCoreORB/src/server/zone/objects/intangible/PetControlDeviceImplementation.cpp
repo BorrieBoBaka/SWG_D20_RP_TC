@@ -45,10 +45,12 @@ void PetControlDeviceImplementation::callObject(CreatureObject* player) {
 		if (strongRef != nullptr)
 			building = strongRef.castTo<BuildingObject*>();
 
+		/*
 		if (building == nullptr || building->isPrivateStructure()) {
 			player->sendSystemMessage("@pet/pet_menu:private_house"); // You cannot call pets in a private building.
 			return;
 		}
+		*/
 	}
 
 	if (!isASubChildOf(player))
@@ -117,8 +119,10 @@ void PetControlDeviceImplementation::callObject(CreatureObject* player) {
 		return;
 	}
 
+	/*
 	if (!growPet(player))
 		return;
+	*/
 
 	if (petType == PetManager::CREATUREPET && !isValidPet(pet)) {
 		ManagedReference<SuiMessageBox*> box = new SuiMessageBox(player,SuiWindowType::PET_FIX_DIALOG);
@@ -136,7 +140,7 @@ void PetControlDeviceImplementation::callObject(CreatureObject* player) {
 
 	int currentlySpawned = 0;
 	int spawnedLevel = 0;
-	int maxPets = 3;
+	int maxPets = 1;
 	int maxLevelofPets = 9999;
 	int level = pet->getLevel();
 
@@ -153,7 +157,8 @@ void PetControlDeviceImplementation::callObject(CreatureObject* player) {
 		bool ch = player->hasSkill("outdoors_creaturehandler_novice");
 
 		if (ch) {
-			maxPets = player->getSkillMod("keep_creature");
+			//maxPets = player->getSkillMod("keep_creature");
+			maxPets = 1;
 			maxLevelofPets = player->getSkillMod("tame_level");
 		}
 
@@ -169,7 +174,8 @@ void PetControlDeviceImplementation::callObject(CreatureObject* player) {
 		} */
 
 	} else if (petType == PetManager::FACTIONPET){
-		maxPets = 3;
+		//maxPets = 3;
+		maxPets = 1;
 	}
 
 	for (int i = 0; i < ghost->getActivePetsSize(); ++i) {
@@ -470,6 +476,11 @@ void PetControlDeviceImplementation::storeObject(CreatureObject* player, bool fo
 	if (!force && (pet->isInCombat() || player->isInCombat() || player->isDead()))
 		return;
 
+	if (pet->isDead() || pet->getPosture() == 6) {
+		player->sendSystemMessage("You cannot store a dead pet. Confirm with a GM whether it is unrecoverable. If so, delete it from your datapad.");
+		return;
+	}
+
 	if (player->isRidingMount() && player->getParent() == pet) {
 
 		if (!force && !player->checkCooldownRecovery("mount_dismount"))
@@ -552,6 +563,8 @@ bool PetControlDeviceImplementation::growPet(CreatureObject* player, bool force,
 
 	if (stagesToGrow == 0 && !force)
 		return true;
+	else
+		stagesToGrow = 1;
 
 	int newStage = growthStage + stagesToGrow;
 	if (newStage > 10)
@@ -568,12 +581,17 @@ bool PetControlDeviceImplementation::growPet(CreatureObject* player, bool force,
 
 	assert(pet->isLockedByCurrentThread());
 
-	if (preEligibility == PetManager::CANBEMOUNTTRAINED && postEligibility == PetManager::TOOLARGE && !force) {
+	//if (preEligibility == PetManager::CANBEMOUNTTRAINED && postEligibility == PetManager::TOOLARGE && !force) {
+	if (preEligibility == PetManager::CANBEMOUNTTRAINED && postEligibility == PetManager::TOOLARGE) {
 		if (isTrainedAsMount()) {
 			arrestGrowth();
 			return true;
 		}
 
+		// Always arrest growth at mount size if mountable.
+		arrestGrowth();
+		return true;
+		/*
 		PlayerObject* ghost = player->getPlayerObject();
 
 		if (ghost == nullptr){
@@ -592,6 +610,7 @@ bool PetControlDeviceImplementation::growPet(CreatureObject* player, bool force,
 		ghost->addSuiBox(box);
 		player->sendMessage(box->generateMessage());
 		return false;
+		*/
 	}
 
 	if (adult)
@@ -842,6 +861,7 @@ void PetControlDeviceImplementation::fillAttributeList(AttributeListMessage* alm
 			alm->insertAttribute("creature_action", pet->getBaseHAM(3));
 			alm->insertAttribute("creature_mind", pet->getBaseHAM(6));
 
+			/*  We will get armor from the creature's RP template instead of the following.
 			int armor = pet->getArmor();
 			if (armor == 0)
 				alm->insertAttribute("armor_rating", "None");
@@ -896,7 +916,9 @@ void PetControlDeviceImplementation::fillAttributeList(AttributeListMessage* alm
 				alm->insertAttribute("dna_comp_armor_saber", "Vulnerable");
 			else
 				alm->insertAttribute("dna_comp_armor_saber", pet->getLightSaber());
+			*/
 
+			
 			ManagedReference<WeaponObject*> weapon = pet->getWeapon();
 			if (weapon != nullptr){
 				StringBuffer displayValue;

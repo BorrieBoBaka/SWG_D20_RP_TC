@@ -1,0 +1,1 @@
+includeFile("weapon/roleplay/lightsaber/training/training_saber.lua")

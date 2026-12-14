@@ -87,4 +87,25 @@ object_weapon_roleplay_ranged_carbine_wookiee_carbine = SharedWeaponObjectTempla
 	clientTemplateFileName = "object/weapon/roleplay/ranged/carbine/wookiee_carbine.iff"
 }
 ObjectTemplates:addClientTemplate(object_weapon_roleplay_ranged_carbine_wookiee_carbine, "object/weapon/roleplay/ranged/carbine/wookiee_carbine.iff")
+
 --******************************************************************************************************************************************************
+object_weapon_roleplay_ranged_carbine_carbine_a280cfe = SharedWeaponObjectTemplate:new {
+	clientTemplateFileName = "object/weapon/roleplay/ranged/carbine/carbine_a280cfe.iff"
+}
+ObjectTemplates:addClientTemplate(object_weapon_roleplay_ranged_carbine_carbine_a280cfe, "object/weapon/roleplay/ranged/carbine/carbine_a280cfe.iff")
+--******************************************************************************************************************************************************
+object_weapon_roleplay_ranged_carbine_tusken_carbine = SharedWeaponObjectTemplate:new {
+	clientTemplateFileName = "object/weapon/roleplay/ranged/carbine/tusken_carbine.iff"
+}
+ObjectTemplates:addClientTemplate(object_weapon_roleplay_ranged_carbine_tusken_carbine, "object/weapon/roleplay/ranged/carbine/tusken_carbine.iff")
+
+--******************************************************************************************************************************************************
+object_weapon_roleplay_ranged_carbine_galaar15_carbine = SharedWeaponObjectTemplate:new {
+	clientTemplateFileName = "object/weapon/roleplay/ranged/carbine/galaar15_carbine.iff"
+}
+ObjectTemplates:addClientTemplate(object_weapon_roleplay_ranged_carbine_galaar15_carbine, "object/weapon/roleplay/ranged/carbine/galaar15_carbine.iff")
+--******************************************************************************************************************************************************
+object_weapon_roleplay_ranged_carbine_rotary_carbine = SharedWeaponObjectTemplate:new {
+	clientTemplateFileName = "object/weapon/roleplay/ranged/carbine/rotary_carbine.iff"
+}
+ObjectTemplates:addClientTemplate(object_weapon_roleplay_ranged_carbine_rotary_carbine, "object/weapon/roleplay/ranged/carbine/rotary_carbine.iff")

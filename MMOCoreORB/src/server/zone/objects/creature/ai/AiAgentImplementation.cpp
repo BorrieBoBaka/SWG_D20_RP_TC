@@ -183,7 +183,8 @@ void AiAgentImplementation::loadTemplateData(CreatureTemplate* templateData) {
 		ManagedReference<WeaponObject*> weao = (getZoneServer()->createObject(crc, getPersistenceLevel())).castTo<WeaponObject*>();
 
 		if (weao != nullptr) {
-			float mod = 1 - 0.1*weao->getArmorPiercing();
+			float mod = 1 ;
+			//float mod = 1 - 0.1*weao->getArmorPiercing();
 			weao->setMinDamage(minDmg * mod);
 			weao->setMaxDamage(maxDmg * mod);
 
@@ -419,7 +420,7 @@ void AiAgentImplementation::setLevel(int lvl, bool randomHam) {
 	maxDmg *= ratio;
 
 	if (readyWeapon != nullptr) {
-		float mod = 1 - 0.1*readyWeapon->getArmorPiercing();
+		float mod = 1;  // - 0.1*readyWeapon->getArmorPiercing();
 		readyWeapon->setMinDamage(minDmg * mod);
 		readyWeapon->setMaxDamage(maxDmg * mod);
 
@@ -2763,7 +2764,7 @@ void AiAgentImplementation::fillAttributeList(AttributeListMessage* alm, Creatur
 		alm->insertAttribute("rpstat.precision", getSkillMod("rp_precision"));
 		alm->insertAttribute("rpstat.strength", getSkillMod("rp_strength"));
 
-		alm->insertAttribute("rpskill.armor", getSkillMod("rp_armor"));
+		alm->insertAttribute("rpskill.armorer", getSkillMod("rp_armorer"));
 		alm->insertAttribute("rpskill.athletics", getSkillMod("rp_athletics"));
 		alm->insertAttribute("rpskill.bluff", getSkillMod("rp_bluff"));
 		alm->insertAttribute("rpskill.composure", getSkillMod("rp_composure"));
@@ -2796,6 +2797,17 @@ void AiAgentImplementation::fillAttributeList(AttributeListMessage* alm, Creatur
 		alm->insertAttribute("rpforce.control", getSkillMod("rp_control"));
 		alm->insertAttribute("rpforce.alter", getSkillMod("rp_alter"));
 		alm->insertAttribute("rpforce.inward", getSkillMod("rp_inward"));
+
+
+		alm->insertAttribute("rpskill.armorkinetic", getSkillMod("rp_armor_bonus_kinetic"));
+		alm->insertAttribute("rpskill.armorenergy", getSkillMod("rp_armor_bonus_energy"));
+		alm->insertAttribute("rpskill.armorelectric", getSkillMod("rp_armor_bonus_electricity"));
+		alm->insertAttribute("rpskill.armorstun", getSkillMod("rp_armor_bonus_stun"));
+		alm->insertAttribute("rpskill.armorblast", getSkillMod("rp_armor_bonus_blast"));
+		alm->insertAttribute("rpskill.armorheat", getSkillMod("rp_armor_bonus_heat"));
+		alm->insertAttribute("rpskill.armorcold", getSkillMod("rp_armor_bonus_cold"));
+		alm->insertAttribute("rpskill.armoracid", getSkillMod("rp_armor_bonus_acid"));
+		alm->insertAttribute("rpskill.armorlightsaber", getSkillMod("rp_armor_bonus_lightsaber"));
 
 
 		//Weapon Reporting

@@ -281,6 +281,21 @@ function SpaceTansariiPointStationScreenPlay:spawnSceneObjects()
 	SceneObject(sObj):setPublicContainer(true)
 	SceneObject(sObj):setDispenserContainer(true)
 	SceneObject(sObj):populateInventoryFromContentList("furniture_plants")
+	sObj = spawnSceneObject("rp_space", "object/tangible/furniture/plain/plain_chest_s01.iff", -11.906, 30.5251, -70.6094, 808274, 1, 0, 0, 0)
+	SceneObject(sObj):setCustomObjectName("Furniture, Food and Drink")
+	SceneObject(sObj):setPublicContainer(true)
+	SceneObject(sObj):setDispenserContainer(true)
+	SceneObject(sObj):populateInventoryFromContentList("furniture_foodanddrink")
+	sObj = spawnSceneObject("rp_space", "object/tangible/furniture/plain/plain_chest_s01.iff", -10.806, 30.5251, -70.6098, 808274, 1, 0, 0, 0)
+	SceneObject(sObj):setCustomObjectName("Furniture, Walls")
+	SceneObject(sObj):setPublicContainer(true)
+	SceneObject(sObj):setDispenserContainer(true)
+	SceneObject(sObj):populateInventoryFromContentList("furniture_walls")
+	sObj = spawnSceneObject("rp_space", "object/tangible/furniture/plain/plain_chest_s01.iff", -9.70601, 30.5252, -70.6102, 808274, 1, 0, 0, 0)
+	SceneObject(sObj):setCustomObjectName("Furniture, Walls 2")
+	SceneObject(sObj):setPublicContainer(true)
+	SceneObject(sObj):setDispenserContainer(true)
+	SceneObject(sObj):populateInventoryFromContentList("furniture_walls2")
 
 
 end
@@ -289,10 +304,10 @@ function SpaceTansariiPointStationScreenPlay:spawnMobiles()
 	--Species, Equipment, Skills, Customization
 	
 	--Rebel Requisition Vendor
-	local pNpc = spawnRoleplayMobile("rp_space", "rp_convo_npc", 1, 99.9288, 0.799995, -20.0603, 269, 808254, "rp_moncal_male", "shop_rebel_vendor", "default", "random", "rpg_shopkeeper")
-	SceneObject(pNpc):setCustomObjectName("Gak Ockarran (an Alliance Wholesaler)")
-	SceneObject(pNpc):setStoredString("vendor:theme", "rebel")
-	SceneObject(pNpc):setStoredString("vendor:shopList", "shop_rebel")
+	--local pNpc = spawnRoleplayMobile("rp_space", "rp_convo_npc", 1, 99.9288, 0.799995, -20.0603, 269, 808254, "rp_moncal_male", "shop_rebel_vendor", "default", "random", "rpg_shopkeeper")
+	--SceneObject(pNpc):setCustomObjectName("Gak Ockarran (an Alliance Wholesaler)")
+	--SceneObject(pNpc):setStoredString("vendor:theme", "rebel")
+	--SceneObject(pNpc):setStoredString("vendor:shopList", "shop_rebel")
 	
 	--Armorsmith
 	local pNpc = spawnRoleplayMobile("rp_space", "rp_convo_npc", 1, -47.7093, 0.788808, 22.5366, 37, 808256, "rp_trandoshan_male", "tsp_vendor_armorsmith", "default", "random", "rpg_shopkeeper")
@@ -350,15 +365,15 @@ function SpaceTansariiPointStationScreenPlay:spawnMobiles()
 	
 	--Mando Scout Vendor
 	local pNpc = spawnRoleplayMobile("rp_space", "rp_convo_npc", 1, 21.421, -29.2, -27.0809, 0, 808263, "rp_human_male", "tsp_vendor_mando", "default", "random", "rpg_shopkeeper")
-	SceneObject(pNpc):setCustomObjectName("Hylao (a Mandalorian Vagabond)")
+	SceneObject(pNpc):setCustomObjectName("Hylao (a Mandalorian Arms Dealer)")
 	SceneObject(pNpc):setStoredString("vendor:theme", "mando_noob")
 	SceneObject(pNpc):setStoredString("vendor:shopList", "shop_mando_noob")
 	
 	--Transmog Vendor
-	local pNpc = spawnRoleplayMobile("rp_space", "rp_convo_npc", 1, 94.0701, 0.799995, -29.0176, 0, 808254, "rp_rodian_male", "vendor_transmog", "default", "random", "rpg_shopkeeper")
-	SceneObject(pNpc):setCustomObjectName("Lolezaro Ryot (a Disguise Vendor)")
-	SceneObject(pNpc):setStoredString("vendor:theme", "transmog")
-	SceneObject(pNpc):setStoredString("vendor:shopList", "shop_transmog")
+	--local pNpc = spawnRoleplayMobile("rp_space", "rp_convo_npc", 1, 94.0701, 0.799995, -29.0176, 0, 808254, "rp_rodian_male", "vendor_transmog", "default", "random", "rpg_shopkeeper")
+	--SceneObject(pNpc):setCustomObjectName("Lolezaro Ryot (a Disguise Vendor)")
+	--SceneObject(pNpc):setStoredString("vendor:theme", "transmog")
+	--SceneObject(pNpc):setStoredString("vendor:shopList", "shop_transmog")
 	
 	--Backpack Vendor
 	local pNpc = spawnRoleplayMobile("rp_space", "rp_convo_npc", 1, 24.9596, 0.8, 16.5964, 68, 808250, "rp_twilek_male", "xovros_refugee_male9", "default", "random", "rpg_shopkeeper")

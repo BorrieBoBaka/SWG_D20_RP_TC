@@ -30,6 +30,10 @@
 #include "server/zone/objects/creature/events/SampleDeedTask.h"
 #include "server/zone/managers/crafting/labratories/Genetics.h"
 
+#include "server/zone/borrie/BorUtil.h"
+#include <chrono>
+#include <thread>
+
 void PetDeedImplementation::loadTemplateData(SharedObjectTemplate* templateData) {
 	DeedImplementation::loadTemplateData(templateData);
 	PetDeedTemplate* deedData = dynamic_cast<PetDeedTemplate*>(templateData);
@@ -39,6 +43,21 @@ void PetDeedImplementation::loadTemplateData(SharedObjectTemplate* templateData)
 
 	controlDeviceObjectTemplate = deedData->getControlDeviceObjectTemplate();
 	mobileTemplate = deedData->getMobileTemplate();
+	skillTemplate = deedData->getSkillTemplate();
+	equipmentTemplate = deedData->getEquipmentTemplate();
+	mountable = deedData->isMountable();
+	babyFlag  = deedData->isBaby();
+	healCost = deedData->checkHealCost();
+	rarity = deedData->checkRarity();
+	powerAttackFlag  = deedData->canPowerAttack();
+	flurryAttackFlag  = deedData->canFlurryAttack();
+	attackType3Flag  = deedData->canAttack3();
+	attackType4Flag  = deedData->canAttack4();
+	attackType5Flag  = deedData->canAttack5();
+	dodgeFlag = deedData->canDodge();
+	blockFlag = deedData->canBlock();
+	parryFlag = deedData->canParry();
+	petType = deedData->checkPetType();
 }
 
 void PetDeedImplementation::fillAttributeList(AttributeListMessage* alm, CreatureObject* object) {
@@ -133,11 +152,29 @@ void PetDeedImplementation::fillAttributeList(AttributeListMessage* alm, Creatur
 		}
 	}
 
-	if(getStoredInt("mount") == 1) {
+	//if(getStoredInt("mount") == 1) {
+	if(mountable == 1) {
 		alm->insertAttribute("mount", "Yes");
 	} else {
 		alm->insertAttribute("mount", "No");
 	}
+
+	alm->insertAttribute("Rarity", rarity);
+
+	if(canPowerAttack()  == 1) {
+		alm->insertAttribute("Can Power Attack", "Yes");
+	} else {
+		alm->insertAttribute("Can Power Attack", "No");
+	}
+
+	if(canFlurryAttack()  == 1) {
+		alm->insertAttribute("Can Flurry Attack", "Yes");
+	} else {
+		alm->insertAttribute("Can Flurry Attack", "No");
+	}
+
+
+	
 
 	if(ranged && allowRanged)
 		alm->insertAttribute("dna_comp_ranged_attack", "Yes");
@@ -373,7 +410,8 @@ int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte s
 		ManagedReference<PlayerManager*> playerManager = player->getZoneServer()->getPlayerManager();
 
 		int numberStored = 0;
-		int maxStoredPets = playerManager->getBaseStoredCreaturePets() + player->getSkillMod("stored_pets");
+		//int maxStoredPets = playerManager->getBaseStoredCreaturePets() + player->getSkillMod("stored_pets");
+		int maxStoredPets = 4;
 
 		for (int i = 0; i < datapad->getContainerObjectsSize(); ++i) {
 			ManagedReference<SceneObject*> object = datapad->getContainerObject(i);
@@ -404,7 +442,8 @@ int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte s
 
 			if (object != nullptr && object->isCreature()) {
 				if (++currentlySpawned >= maxPets) {
-					player->sendSystemMessage("@pet/pet_menu:too_many"); // You can't control any more pets. Store one first
+					//player->sendSystemMessage("@pet/pet_menu:too_many"); // You can't control any more pets. Store one first
+					player->sendSystemMessage("You must store your active pet before receiving a new one.");
 					return 1;
 				}
 
@@ -433,6 +472,8 @@ int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte s
 
 		bool isVicious = petTemplate->getPvpBitmask() & CreatureFlag::AGGRESSIVE;
 
+
+		/*
 		if (level > 10 || isVicious) {
 			if (!player->hasSkill("outdoors_creaturehandler_novice") || (level > maxLevelofPets)) {
 				player->sendSystemMessage("@pet/pet_menu:sys_lack_skill"); // You lack the skill to be able to tame that creature.
@@ -444,6 +485,7 @@ int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte s
 				return 1;
 			}
 		}
+			*/
 
 		// All checks complete, lets setup the control device and do it.
 		ManagedReference<PetControlDevice*> controlDevice = (server->getZoneServer()->createObject(controlDeviceObjectTemplate.hashCode(), 1)).castTo<PetControlDevice*>();
@@ -477,7 +519,18 @@ int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte s
 		pet->loadTemplateData( petTemplate );
 		pet->setCustomObjectName(StringIdManager::instance()->getStringId(*pet->getObjectName()), true);
 		pet->createChildObjects();
-		pet->setBaby(false);
+
+		//babyFlag  = isBaby();
+		/*
+		if(isBaby() != 1) {
+			pet->setBaby(false);
+			player->sendSystemMessage("DEBUG: Applying setbaby FALSE");
+		}
+		else {
+			pet->setBaby(true);
+			player->sendSystemMessage("DEBUG: Applying setbaby TRUE");
+		}
+			*/
 		// update base stats on the pet now
 		// We will store the deed pointer to the aiagent before serialization
 
@@ -508,14 +561,72 @@ int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte s
 			return 1;
 		}
 
-		if(getStoredInt("mount") == 1) {
-			controlDevice->growPet(player,true,true);
+		if(mountable == 1 || getStoredInt("mount") == 1) {
+			controlDevice->trainAsMount(player);
+		}
+		
+		// Always set pets to spawn as adults.
+		if(isBaby() != 1) {
+		controlDevice->growPet(player,true,false);
+		controlDevice->growPet(player,true,false);
+		controlDevice->growPet(player,true,false);
+		controlDevice->growPet(player,true,false);
+		controlDevice->growPet(player,true,false);
+		controlDevice->growPet(player,true,false);
+		controlDevice->growPet(player,true,false);
+		controlDevice->growPet(player,true,false);
+		controlDevice->growPet(player,true,false);
+		controlDevice->growPet(player,true,false);
+		controlDevice->growPet(player,true,false);
+		controlDevice->growPet(player,true,false);
+		controlDevice->growPet(player,true,false);
+		controlDevice->growPet(player,true,false);
+		controlDevice->growPet(player,true,false);
+		}
+		else {
+			pet->setHeight(0.6, false);
+		}															
+
+		if(mountable == 1 || getStoredInt("mount") == 1) {
 			controlDevice->trainAsMount(player);
 		}
 
+		pet->setStoredInt("healCost", healCost );
+		pet->setStoredString("petRarity", rarity );
+		pet->setStoredInt("babyFlag", babyFlag );
+		pet->setStoredInt("canPowerAttack", powerAttackFlag  );
+		pet->setStoredInt("canFlurryAttack", flurryAttackFlag   );
+		pet->setStoredInt("canAttackType3", attackType3Flag   );
+		pet->setStoredInt("canAttackType4", attackType4Flag  );
+		pet->setStoredInt("canAttackType5", attackType5Flag  );
+		pet->setStoredString("petType", petType  );
+		
+
+		if(blockFlag == 1) {
+			pet->setStoredInt("reaction_stance", 1);
+		} else if(parryFlag == 1) {
+			pet->setStoredInt("reaction_stance", 2);
+		} else if(dodgeFlag == 1) {
+			pet->setStoredInt("reaction_stance", 3);
+		}
+
+
+		BorUtil::ApplySkillTemplateToPet(pet, skillTemplate);
+		pet->setStoredString("rp_equip_template", equipmentTemplate);
+
 		datapad->broadcastObject(controlDevice, true);
-		controlDevice->growPet(player,true);
 		controlDevice->callObject(player);
+
+		//std::this_thread::sleep_until(std::chrono::system_clock::now() + std::chrono::seconds(4));
+		BorUtil::ApplyEquipmentTemplateToPet(player, pet, equipmentTemplate);
+
+		//std::this_thread::sleep_until(std::chrono::system_clock::now() + std::chrono::seconds(2));
+		//controlDevice->storeObject(player);
+	
+		//std::this_thread::sleep_until(std::chrono::system_clock::now() + std::chrono::seconds(2));
+		//BorUtil::ApplyEquipmentTemplateToPet(pet, equipmentTemplate);
+		//BorUtil::ApplyEquipmentTemplateToNPC(player, pet, equipmentTemplate);
+		
 
 		//Remove the deed from it's container.
 		ManagedReference<SceneObject*> deedContainer = getParent().get();
@@ -524,9 +635,11 @@ int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte s
 			destroyObjectFromWorld(true);
 		}
 
+		//std::this_thread::sleep_until(std::chrono::system_clock::now() + std::chrono::seconds(2));
+		//controlDevice->callObject(player);
+
 		generated = true;
 		player->sendSystemMessage("@pet/pet_menu:device_added"); // "A control device has been added to your datapad."
-
 		return 0;
 	}
 
@@ -571,6 +684,7 @@ bool PetDeedImplementation::adjustPetStats(CreatureObject* player, CreatureObjec
 	damageMin = round((dps * 2.0) * 0.5);
 	attackSpeed = 2.0;
 	damageMax = round((dps * 2.0) * 1.5);
+	
 	chanceHit = DnaManager::instance()->valueForLevel(DnaManager::HIT_LEVEL,oldLevel);
 
 	// Adjust Armor Now

@@ -7684,3 +7684,192 @@ object_intangible_pet_shared_zucca_boar_hue = SharedIntangibleObjectTemplate:new
 }
 
 ObjectTemplates:addClientTemplate(object_intangible_pet_shared_zucca_boar_hue, "object/intangible/pet/shared_zucca_boar_hue.iff")
+
+
+object_intangible_pet_shared_nerf_hue = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_nerf_hue.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_nerf_hue, "object/intangible/pet/shared_nerf_hue.iff")
+
+
+
+object_intangible_pet_shared_battle_droid_hue = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_battle_droid_hue.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_battle_droid_hue, "object/intangible/pet/shared_battle_droid_hue.iff")
+
+object_intangible_pet_shared_protocol_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_protocol_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_protocol_droid, "object/intangible/pet/shared_protocol_droid.iff")
+
+object_intangible_pet_shared_astromech_r2_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_astromech_r2_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_astromech_r2_droid, "object/intangible/pet/shared_astromech_r2_droid.iff")
+
+object_intangible_pet_shared_mark_iv_sentry_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_mark_iv_sentry_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_mark_iv_sentry_droid, "object/intangible/pet/shared_mark_iv_sentry_droid.iff")
+
+object_intangible_pet_shared_mse_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_mse_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_mse_droid, "object/intangible/pet/shared_mse_droid.iff")
+
+object_intangible_pet_shared_pet_21b_surgical_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_pet_21b_surgical_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_pet_21b_surgical_droid, "object/intangible/pet/shared_pet_21b_surgical_droid.iff")
+
+object_intangible_pet_shared_probe_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_probe_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_probe_droid, "object/intangible/pet/shared_probe_droid.iff")
+
+object_intangible_pet_shared_gonk_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_gonk_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_gonk_droid, "object/intangible/pet/shared_gonk_droid.iff")
+
+object_intangible_pet_shared_pit_droid_hue = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_pit_droid_hue.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_pit_droid_hue, "object/intangible/pet/shared_pit_droid_hue.iff")
+
+object_intangible_pet_shared_super_battle_droid_hue = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_super_battle_droid_hue.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_super_battle_droid_hue, "object/intangible/pet/shared_super_battle_droid_hue.iff")
+
+object_intangible_pet_shared_droideka_hue = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_droideka_hue.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_droideka_hue, "object/intangible/pet/shared_droideka_hue.iff")
+
+object_intangible_pet_shared_hk_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_hk_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_hk_droid, "object/intangible/pet/shared_hk_droid.iff")
+
+object_intangible_pet_shared_magnaguard_hue = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_magnaguard_hue.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_magnaguard_hue, "object/intangible/pet/shared_magnaguard_hue.iff")
+
+object_intangible_pet_shared_seeker_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_seeker_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_seeker_droid, "object/intangible/pet/shared_seeker_droid.iff")
+
+object_intangible_pet_shared_basilisk_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_basilisk_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_basilisk_droid, "object/intangible/pet/shared_basilisk_droid.iff")
+
+object_intangible_pet_shared_blastromech_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_blastromech_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_blastromech_droid, "object/intangible/pet/shared_blastromech_droid.iff")
+
+object_intangible_pet_shared_acklay = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_acklay.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_acklay, "object/intangible/pet/shared_acklay.iff")
+
+object_intangible_pet_shared_nuna = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_nuna.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_nuna, "object/intangible/pet/shared_nuna.iff")
+
+object_intangible_pet_shared_chuba = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_chuba.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_chuba, "object/intangible/pet/shared_chuba.iff")
+
+object_intangible_pet_shared_bantha_armored = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_bantha_armored.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_bantha_armored, "object/intangible/pet/shared_bantha_armored.iff")
+
+object_intangible_pet_shared_guardian_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_guardian_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_guardian_droid, "object/intangible/pet/shared_guardian_droid.iff")
+
+object_intangible_pet_shared_astromech_r3_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_astromech_r3_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_astromech_r3_droid, "object/intangible/pet/shared_astromech_r3_droid.iff")
+
+object_intangible_pet_shared_astromech_r4_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_astromech_r4_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_astromech_r4_droid, "object/intangible/pet/shared_astromech_r4_droid.iff")
+
+object_intangible_pet_shared_astromech_r5_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_astromech_r5_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_astromech_r5_droid, "object/intangible/pet/shared_astromech_r5_droid.iff")
+
+object_intangible_pet_shared_le_repair_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_le_repair_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_le_repair_droid, "object/intangible/pet/shared_le_repair_droid.iff")
+
+object_intangible_pet_shared_wed_treadwell = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_wed_treadwell.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_wed_treadwell, "object/intangible/pet/shared_wed_treadwell.iff")
+
+object_intangible_pet_shared_binary_load_lifter = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_binary_load_lifter.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_binary_load_lifter, "object/intangible/pet/shared_binary_load_lifter.iff")
+
+object_intangible_pet_shared_ig_88 = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_ig_88.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_ig_88, "object/intangible/pet/shared_ig_88.iff")
+
+object_intangible_pet_shared_union_sentry_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_union_sentry_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_union_sentry_droid, "object/intangible/pet/shared_union_sentry_droid.iff")
+
+object_intangible_pet_shared_dwarf_spider_droid = SharedIntangibleObjectTemplate:new {
+	clientTemplateFileName = "object/intangible/pet/shared_dwarf_spider_droid.iff"
+}
+
+ObjectTemplates:addClientTemplate(object_intangible_pet_shared_dwarf_spider_droid, "object/intangible/pet/shared_dwarf_spider_droid.iff")
