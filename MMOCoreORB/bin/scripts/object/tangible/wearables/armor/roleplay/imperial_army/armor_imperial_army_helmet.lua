@@ -18,22 +18,22 @@ object_tangible_wearables_armor_roleplay_imperial_army_armor_imperial_army_helme
 	maxCondition = 100,
 
 
-	rating = LIGHT,
-	rpskill = 2,
+	rating = MEDIUM,
+	rpskill = 4,
 
 
-	kinetic = 1,
-	energy = 1,
+	kinetic = 3,
+	energy = 3,
 	electricity = 0,
 	stun = 0,
 	blast = 0,
-	heat = 1,
-	cold = 1,
-	acid = 1,
+	heat = 2,
+	cold = 2,
+	acid = 0,
 	lightsaber = -1,
 	lightSaber = -1,
 	
-	rarity = "Common",
+	rarity = "Rare",
 
 
 }
