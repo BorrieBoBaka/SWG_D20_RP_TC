@@ -9,34 +9,34 @@ object_weapon_roleplay_ranged_carbine_carbine_ewok_crossbow = object_weapon_rang
 	--[Stats]
 	attackType = RANGEDATTACK,
 
-	damageType = KINETIC,
+	damageType = ACID,
 
 	armorPiercing = NONE,
 
 	--Damage (minDamage[d]maxDamage) i.e. (2d20)
-	minDamage = 1, --Amount of Die used in Damage
-	maxDamage = 8, --Type of Die used in Damage
-	bonusDamage = 4,
+	minDamage = 2, --Amount of Die used in Damage
+	maxDamage = 5, --Type of Die used in Damage
+	bonusDamage = 0,
 	
 	
 
-	pointBlankRange = 40,
+	pointBlankRange = 16,
 	pointBlankAccuracy = 5,
 
-	idealRange = 120,
+	idealRange = 64,
 	idealAccuracy = 10,
 
-	maxRange = 256,
+	maxRange = 100,
 	maxRangeAccuracy = 99,
 
 	lightsaberresist = 0,
 	
 	primaryAttributeOnly = true,
 
-	rarity="Uncommon",
+	rarity="Rare",
 	
-	itemValue = 600,
-	maxAmmo = 10,
+	itemValue = 3000,
+	maxAmmo = 1,
 	ammoType = "ammo_kinetic", 
 
 	--[Unused Elements from original game, included for compatability.]
