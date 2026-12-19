@@ -109,3 +109,8 @@ object_weapon_roleplay_ranged_carbine_rotary_carbine = SharedWeaponObjectTemplat
 	clientTemplateFileName = "object/weapon/roleplay/ranged/carbine/rotary_carbine.iff"
 }
 ObjectTemplates:addClientTemplate(object_weapon_roleplay_ranged_carbine_rotary_carbine, "object/weapon/roleplay/ranged/carbine/rotary_carbine.iff")
+--******************************************************************************************************************************************************
+object_weapon_roleplay_ranged_carbine_ewok_crossbow = SharedWeaponObjectTemplate:new {
+	clientTemplateFileName = "object/weapon/roleplay/ranged/carbine/carbine_ewok_crossbow.iff"
+}
+ObjectTemplates:addClientTemplate(object_weapon_roleplay_ranged_carbine_ewok_crossbow, "object/weapon/roleplay/ranged/carbine/carbine_ewok_crossbow.iff")

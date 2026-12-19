@@ -5,3 +5,4 @@ includeFile("tangible/wearables/armor/roleplay/helmets/armor_imperial_ace_helmet
 includeFile("tangible/wearables/armor/roleplay/helmets/armor_rebel_ace_helmet.lua")
 includeFile("tangible/wearables/armor/roleplay/helmets/armor_helmet_s06.lua")
 includeFile("tangible/wearables/armor/roleplay/helmets/armor_helmet_tie_fighter.lua")
+includeFile("tangible/wearables/armor/roleplay/helmets/armor_rebel_helmet.lua")
